@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quan AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#172438;
+ padding:22px;
+ text-align:center;
+ border-bottom:1px solid #34445b;
+}
+header h1{color:#39d6a0;margin:0}
+header p{color:#b5c3d4}
+.container{padding:20px}
+.welcome{
+ background:#1b2b40;
+ padding:20px;
+ border-radius:15px;
+ text-align:center;
+}
+.welcome h2{color:#39d6a0}
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:20px;
+}
+.card{
+ background:#1b2b40;
+ padding:20px 10px;
+ border-radius:12px;
+ text-align:center;
+ border:1px solid #34445b;
+}
+.card span{font-size:27px}
+.card h3{font-size:15px}
+.chat{
+ margin-top:22px;
+ background:#1b2b40;
+ padding:15px;
+ border-radius:15px;
+}
+#messages{
+ min-height:100px;
+ max-height:300px;
+ overflow:auto;
+}
+.msg{
+ background:#263a52;
+ padding:12px;
+ border-radius:10px;
+ margin:10px 0;
+ line-height:1.5;
+}
+input{
+ width:75%;
+ padding:13px;
+ border-radius:10px;
+ border:0;
+}
+button{
+ padding:13px;
+ background:#39d6a0;
+ border:0;
+ border-radius:10px;
+ font-weight:bold;
+}
+footer{
+ text-align:center;
+ color:#9aaabd;
+ padding:25px;
+ font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>☪ QUAN AI</h1>
+<p>O‘zbekcha islomiy sun’iy intellekt</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>Assalomu alaykum!</h2>
+<p>Quan AI platformasiga xush kelibsiz.</p>
+<p>Islom dini haqida bilim oling.</p>
+</div>
+
+<div class="menu">
+<div class="card">
+<span>📖</span>
+<h3>Qur'oni Karim</h3>
+</div>
+
+<div class="card">
+<span>🤲</span>
+<h3>Duolar</h3>
+</div>
+
+<div class="card">
+<span>🕌</span>
+<h3>Namoz</h3>
+</div>
+
+<div class="card">
+<span>💬</span>
+<h3>Islomiy savol-javob</h3>
+</div>
+</div>
+
+<div class="chat">
+<h3>💬 Quan AI bilan suhbat</h3>
+
+<div id="messages">
+<div class="msg">
+Assalomu alaykum! Sizga qanday yordam bera olaman?
+</div>
+</div>
+
+<input id="question" placeholder="Savolingizni yozing...">
+<button onclick="send()">Yuborish</button>
+</div>
+
+</div>
+
+<footer>
+Quan AI © 2026<br>
+Ilm va ma'rifat yo‘lida
+</footer>
+
+<script>
+function send(){
+ let input=document.getElementById("question");
+ let text=input.value.trim();
+ if(!text)return;
+
+ let box=document.getElementById("messages");
+
+ box.innerHTML+=`<div class="msg">Siz: ${escapeHTML(text)}</div>`;
+
+ box.innerHTML+=`<div class="msg">
+ Rahmat! Savolingiz qabul qilindi.
+ Hozircha sun’iy intellekt serveri ulanmagan.
+ </div>`;
+
+ input.value="";
+ box.scrollTop=box.scrollHeight;
+}
+
+function escapeHTML(text){
+ return text.replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+</script>
+
+</body>
+</html>
